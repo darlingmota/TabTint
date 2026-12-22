@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Safari Tab Tint</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="card">
+    <header class="header">
+      <div class="title-row">
+        <span class="swatch" id="swatch"></span>
+        <div>
+          <h1>Safari Tab Tint</h1>
+          <p class="host" id="host">Loading…</p>
+        </div>
+      </div>
+      <label class="switch" title="Enable globally">
+        <input type="checkbox" id="globalEnabled" checked />
+        <span class="slider"></span>
+      </label>
+    </header>
+
+    <div class="status-row">
+      <span class="pill" id="hexPill">—</span>
+      <span class="source" id="sourceLabel">Detecting…</span>
+    </div>
+
+    <div class="section">
+      <label class="label" for="siteMode">Mode for this site</label>
+      <select id="siteMode">
+        <option value="auto">Auto (Match Top Edge)</option>
+        <option value="brand">Prefer Brand theme-color</option>
+        <option value="custom">Custom Color</option>
+        <option value="off">Off for this site</option>
+      </select>
+    </div>
+
+    <div class="section hidden" id="customColorRow">
+      <label class="label" for="customColor">Custom tint color</label>
+      <div class="color-picker-row">
+        <input type="color" id="customColor" value="#00684a" />
+        <input type="text" id="customColorHex" value="#00684a" maxlength="7" />
+      </div>
+    </div>
+
+    <div class="section row">
+      <label class="label-inline" for="updateOnScroll">Update while scrolling</label>
+      <input type="checkbox" id="updateOnScroll" checked />
+    </div>
+
+    <div class="section row">
+      <label class="label-inline" for="stripHeight">Sampler height (px)</label>
+      <select id="stripHeight" class="compact">
+        <option value="7">7 px (thin)</option>
+        <option value="12" selected>12 px (recommended)</option>
+        <option value="16">16 px</option>
+        <option value="20">20 px</option>
+      </select>
+    </div>
+
+    <div class="actions">
+      <button id="resampleBtn" type="button">Re-sample Page</button>
+    </div>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
